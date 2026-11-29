@@ -215,8 +215,6 @@ function App() {
   ))
   const [attendance, setAttendance] = useState('hadir')
   const [confirmation, setConfirmation] = useState(null)
-  const [copiedAccount, setCopiedAccount] = useState('')
-  const [copyMessage, setCopyMessage] = useState('')
   const [formError, setFormError] = useState('')
   const [isSubmittingRsvp, setIsSubmittingRsvp] = useState(false)
   const [greetingError, setGreetingError] = useState('')
@@ -418,18 +416,6 @@ function App() {
     setGreetingError('')
   }
 
-  const copyAccount = async (account) => {
-    try {
-      await navigator.clipboard.writeText(account)
-      setCopiedAccount(account)
-      setCopyMessage('Nomor rekening berhasil disalin.')
-      window.setTimeout(() => setCopiedAccount(''), 2000)
-    } catch {
-      setCopiedAccount('')
-      setCopyMessage('Nomor tidak dapat disalin. Silakan salin nomor rekening secara manual.')
-    }
-  }
-
   const openInvitation = () => {
     if (invitationOpening || invitationOpened) return
     void startMusic()
@@ -547,7 +533,7 @@ function App() {
         inert={!invitationOpened}
         onPointerDown={createTouchEffect}
       >
-      <audio ref={musicRef} src="/Nada%20Serumpun%20(feat.%20Yoga%20Kharisma%20Putra).mp3" loop preload="none" />
+      <audio ref={musicRef} src="/musikirna.mp3" loop preload="none" />
       <div className="global-flower-layer" aria-hidden="true">
         {floatingFlowers.map((flower, index) => (
           <span className="global-flower" key={`${flower}-${index}`}>{flower}</span>
@@ -572,7 +558,6 @@ function App() {
           <a href="#cerita">Cerita</a>
           <a href="#acara">Acara</a>
           <a href="#lokasi">Lokasi</a>
-          <a href="#hadiah">Hadiah</a>
           <a className="nav-rsvp" href="#rsvp">Konfirmasi hadir <span><i className="bi bi-arrow-up-right" aria-hidden="true" /></span></a>
         </nav>
         <div className="header-actions">
@@ -601,7 +586,16 @@ function App() {
       </header>
 
       <section className="hero" id="home">
-        <div className="hero-photo" aria-hidden="true" />
+        <video
+          className="hero-photo"
+          src="/weding.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+        />
         <img className="hero-flower hero-flower-left" src="/flower.png" alt="" aria-hidden="true" />
         <img className="hero-flower hero-flower-right" src="/flower.png" alt="" aria-hidden="true" />
         <div className="bugis-hero-trim bugis-hero-trim-top" aria-hidden="true" />
@@ -619,7 +613,7 @@ function App() {
           <a className="button button-light" href="#cerita">Lihat cerita kami <span>↓</span></a>
         </div>
         <p className="hero-caption">SEBUAH HARI, SEBUAH JANJI, SELAMANYA.</p>
-        <span className="hero-index">01 — 05</span>
+        <span className="hero-index">01 — 04</span>
       </section>
 
       <section className="intro section-wrap" id="cerita">
@@ -818,31 +812,6 @@ function App() {
               <i className="bi bi-envelope-heart" aria-hidden="true" /> Bagikan ucapan
             </button>
           </div>
-        </div>
-      </section>
-
-      <section className="gift-section section-wrap" id="hadiah">
-        <img className="gift-flower" src="/flower.png" alt="" aria-hidden="true" />
-        <div className="section-label reveal"><span>05</span> TANDA KASIH</div>
-        <div className="gift-copy reveal">
-          <p className="eyebrow">DOA ANDA ADALAH HADIAH TERINDAH</p>
-          <h2>Namun jika ingin<br />berbagi <em>kebahagiaan.</em></h2>
-          <p className="body-copy">Kehadiran Anda sudah menjadi hadiah terbaik. Bagi yang berhalangan hadir dan ingin mengirim tanda kasih, dapat melalui rekening berikut.</p>
-          <div className="bank-card">
-            <div className="bank-top"><span className="bank-name">BCA</span><span className="bank-chip">TRANSFER</span></div>
-            <p className="account-number"><strong>846 0475733</strong></p>
-            <div className="account-bottom">
-              <span>ATAS NAMA<br /><strong>IRNA SRI REZKY IRWAN</strong></span>
-              <button className="copy-button" type="button" onClick={() => copyAccount('8460475733')}>
-                <i className={`bi ${copiedAccount === '8460475733' ? 'bi-check2' : 'bi-copy'}`} aria-hidden="true" />
-                {copiedAccount === '8460475733' ? 'Tersalin' : 'Salin nomor'}
-              </button>
-            </div>
-          </div>
-          {copyMessage && <p className="copy-message" role="status">{copyMessage}</p>}
-        </div>
-        <div className="gift-aside reveal">
-          <p>Dengan cinta,<br /><em>Irna & Peby</em></p>
         </div>
       </section>
 
